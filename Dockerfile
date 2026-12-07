@@ -16,26 +16,26 @@ RUN apk add --no-cache \
   && pip install --break-system-packages pybigwig
 
 # DBI UTILS
-ARG LIB_DBI_UTILS_VERSION=1.1.0
+ARG LIB_DBI_UTILS_VERSION=1.1.1
 RUN mkdir -p /opt/veupathdb/lib/perl \
   && cd /opt/veupathdb/lib/perl \
   && wget -q https://github.com/VEuPathDB/lib-perl-dbi-utils/releases/download/v${LIB_DBI_UTILS_VERSION}/dbi-utils-v${LIB_DBI_UTILS_VERSION}.zip -O utils.zip \
   && unzip utils.zip \
   && rm utils.zip
 
-ARG LIB_RNASEQ_GIT_COMMIT_SHA=272678cb4e51099d51ec37f7e384689e6f94c5cc
+ARG VDI_LIB_RNASEQ_GIT_COMMIT_SHA=272678cb4e51099d51ec37f7e384689e6f94c5cc
 RUN git clone https://github.com/VEuPathDB/vdi-lib-plugin-rnaseq.git \
   && cd vdi-lib-plugin-rnaseq \
-  && git checkout ${LIB_RNASEQ_GIT_COMMIT_SHA} \
+  && git checkout ${VDI_LIB_RNASEQ_GIT_COMMIT_SHA} \
   && mkdir -p /opt/veupathdb/lib/perl /opt/veupathdb/bin \
   && cp lib/perl/BigWigUtils.pm /opt/veupathdb/lib/perl \
   && cp bin/* /opt/veupathdb/bin \
   && rm -rf vdi-lib-plugin-rnaseq
 
-ARG LIB_PERL_GIT_COMMIT_SHA=9140a27dd476b6caaface44dd4cd797cabcaca93
+ARG VDI_LIB_PERL_GIT_COMMIT_SHA=609cb995fa95a936c90e44ff3db04a71c61a4fc5
 RUN git clone https://github.com/VEuPathDB/vdi-lib-perl-utils.git \
   && cd vdi-lib-perl-utils \
-  && git checkout ${LIB_PERL_GIT_COMMIT_SHA} \
+  && git checkout ${VDI_LIB_PERL_GIT_COMMIT_SHA} \
   && mkdir -p /opt/veupathdb/lib/perl /opt/veupathdb/bin \
   && cp lib/perl/*.pm /opt/veupathdb/lib/perl \
   && rm -rf vdi-lib-perl-utils
