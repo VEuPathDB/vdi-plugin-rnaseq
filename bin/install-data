@@ -13,6 +13,8 @@ use File::Copy;
 
 my $DEBUG = 0;
 
+$ENV{DB_PLATFORM} = 'Postgres';
+
 my @envVars = ('DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASS', 'DB_SCHEMA', 'DB_PLATFORM', 'DATA_FILES');
 
 sub usage {
@@ -491,14 +493,14 @@ sub getGeneAliases {
   my $orgAbbrev = getOrgAbbrev($dbh, $orgNameForFiles);
 
   # map all gene aliases (not including transcripts) to the gene source_id and na_feature_id
-  $sql = "SELECT a.gene AS gene_source_id, a.ID as alias, ga.na_feature_id
+  my $sql = "SELECT a.gene AS gene_source_id, a.ID as alias, ga.na_feature_id
                 FROM webready.GeneId_p a, webready.GeneAttributes_p ga
                 WHERE ga.source_id = a.gene
                   AND ga.org_abbrev = '$orgAbbrev'
 		  and a.org_abbrev = '$orgAbbrev'";
 
   print STDERR "execute query to map gene aliases to feature ids\n";
-  $sh = $dbh->prepare($sql);
+  my $sh = $dbh->prepare($sql);
   $sh->execute();
 
   my $geneAliases = {};
